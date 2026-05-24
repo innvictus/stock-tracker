@@ -1,0 +1,5 @@
+{
+  "name": "syncStocks",
+  "version": "1.0.0",
+  "description": "批量刷新股票行情"
+}

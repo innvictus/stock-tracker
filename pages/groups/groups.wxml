@@ -1,0 +1,99 @@
+<view class="container">
+  <!-- S 级 -->
+  <view class="group-block">
+    <view class="group-header s" bindtap="toggleGroup" data-level="S">
+      <text class="level-badge S">S</text>
+      <text class="level-label">最高关注</text>
+      <text class="count">({{counts.S || 0}})</text>
+      <text class="arrow">{{openLevel === 'S' ? '▼' : '▶'}}</text>
+    </view>
+    <view class="group-list" wx:if="{{openLevel === 'S'}}">
+      <view class="group-item" wx:for="{{groups.S}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+        <text class="name">{{item.name}}</text>
+        <text class="code">{{item.code}}</text>
+        <view class="right">
+          <text class="price">{{item.quote.price || '--'}}</text>
+          <text class="completion" wx:if="{{item.completionDisplay}}">{{item.completionDisplay}}%</text>
+        </view>
+      </view>
+      <view class="empty-mini" wx:if="{{!groups.S || groups.S.length === 0}}">
+        <text>暂无 S 级股票</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- A 级 -->
+  <view class="group-block">
+    <view class="group-header a" bindtap="toggleGroup" data-level="A">
+      <text class="level-badge A">A</text>
+      <text class="level-label">重点关注</text>
+      <text class="count">({{counts.A || 0}})</text>
+      <text class="arrow">{{openLevel === 'A' ? '▼' : '▶'}}</text>
+    </view>
+    <view class="group-list" wx:if="{{openLevel === 'A'}}">
+      <view class="group-item" wx:for="{{groups.A}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+        <text class="name">{{item.name}}</text>
+        <text class="code">{{item.code}}</text>
+        <view class="right">
+          <text class="price">{{item.quote.price || '--'}}</text>
+          <text class="completion" wx:if="{{item.completionDisplay}}">{{item.completionDisplay}}%</text>
+        </view>
+      </view>
+      <view class="empty-mini" wx:if="{{!groups.A || groups.A.length === 0}}">
+        <text>暂无 A 级股票</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- B 级 -->
+  <view class="group-block">
+    <view class="group-header b" bindtap="toggleGroup" data-level="B">
+      <text class="level-badge B">B</text>
+      <text class="level-label">一般关注</text>
+      <text class="count">({{counts.B || 0}})</text>
+      <text class="arrow">{{openLevel === 'B' ? '▼' : '▶'}}</text>
+    </view>
+    <view class="group-list" wx:if="{{openLevel === 'B'}}">
+      <view class="group-item" wx:for="{{groups.B}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+        <text class="name">{{item.name}}</text>
+        <text class="code">{{item.code}}</text>
+        <view class="right">
+          <text class="price">{{item.quote.price || '--'}}</text>
+          <text class="completion" wx:if="{{item.completionDisplay}}">{{item.completionDisplay}}%</text>
+        </view>
+      </view>
+      <view class="empty-mini" wx:if="{{!groups.B || groups.B.length === 0}}">
+        <text>暂无 B 级股票</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- C 级 -->
+  <view class="group-block">
+    <view class="group-header c" bindtap="toggleGroup" data-level="C">
+      <text class="level-badge C">C</text>
+      <text class="level-label">低关注</text>
+      <text class="count">({{counts.C || 0}})</text>
+      <text class="arrow">{{openLevel === 'C' ? '▼' : '▶'}}</text>
+    </view>
+    <view class="group-list" wx:if="{{openLevel === 'C'}}">
+      <view class="group-item" wx:for="{{groups.C}}" wx:key="_id" bindtap="goDetail" data-id="{{item._id}}">
+        <text class="name">{{item.name}}</text>
+        <text class="code">{{item.code}}</text>
+        <view class="right">
+          <text class="price">{{item.quote.price || '--'}}</text>
+          <text class="completion" wx:if="{{item.completionDisplay}}">{{item.completionDisplay}}%</text>
+        </view>
+      </view>
+      <view class="empty-mini" wx:if="{{!groups.C || groups.C.length === 0}}">
+        <text>暂无 C 级股票</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空 -->
+  <view class="empty" wx:if="{{totalCount === 0}}">
+    <text>还没有评级的股票</text>
+    <text class="empty-desc">在股票详情页可以设置评级</text>
+  </view>
+</view>

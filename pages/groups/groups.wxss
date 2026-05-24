@@ -1,0 +1,95 @@
+.container { padding: 20rpx; }
+
+.group-block {
+  margin-bottom: 16rpx;
+}
+
+.group-header {
+  display: flex;
+  align-items: center;
+  padding: 24rpx;
+  border-radius: 16rpx;
+  background: #fff;
+}
+
+.level-badge {
+  width: 48rpx;
+  height: 48rpx;
+  line-height: 48rpx;
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #fff;
+  border-radius: 10rpx;
+  margin-right: 16rpx;
+}
+
+.level-badge.S { background: #e83939; }
+.level-badge.A { background: #e8a000; }
+.level-badge.B { background: #1890ff; }
+.level-badge.C { background: #999; }
+
+.level-label { font-size: 28rpx; font-weight: 600; flex: 1; }
+
+.count { font-size: 26rpx; color: #999; margin-right: 10rpx; }
+
+.arrow { font-size: 24rpx; color: #ccc; }
+
+.group-list {
+  background: #fff;
+  border-radius: 0 0 16rpx 16rpx;
+  overflow: hidden;
+}
+
+.group-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.group-item .name {
+  font-size: 28rpx;
+  font-weight: 600;
+  margin-right: 12rpx;
+}
+
+.group-item .code {
+  font-size: 24rpx;
+  color: #999;
+  flex: 1;
+}
+
+.right {
+  text-align: right;
+}
+
+.right .price { font-size: 28rpx; display: block; }
+
+.right .completion {
+  font-size: 24rpx;
+  color: #1890ff;
+  display: block;
+  margin-top: 4rpx;
+}
+
+.empty-mini {
+  text-align: center;
+  color: #ccc;
+  font-size: 26rpx;
+  padding: 30rpx;
+  border-top: 1rpx solid #f5f5f5;
+}
+
+.empty {
+  text-align: center;
+  padding: 120rpx 0;
+  color: #999;
+}
+
+.empty-desc {
+  display: block;
+  font-size: 24rpx;
+  color: #bbb;
+  margin-top: 10rpx;
+}

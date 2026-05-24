@@ -1,0 +1,73 @@
+<view class="container">
+  <view class="stats-row" wx:if="{{stocks.length > 0}}">
+    <text>共 {{stocks.length}} 只</text>
+  </view>
+
+  <view class="stock-list">
+    <view
+      class="stock-item-wrapper"
+      wx:for="{{stocks}}"
+      wx:key="_id"
+    >
+      <!-- 底层删除按钮 -->
+      <view class="delete-bg" data-index="{{index}}" catchtap="confirmDelete">
+        <text class="delete-text">删除</text>
+      </view>
+
+      <!-- 滑动层 -->
+      <view
+        class="stock-item {{item.swiped ? 'swiped' : ''}}"
+        style="transform: translateX({{item.translateX || 0}}rpx); transition: {{item.transitioning ? 'transform 0.3s' : 'none'}};"
+        bindtouchstart="onTouchStart"
+        bindtouchmove="onTouchMove"
+        bindtouchend="onTouchEnd"
+        bindtap="goDetail"
+        data-index="{{index}}"
+        data-id="{{item._id}}"
+      >
+        <view class="stock-header">
+          <view class="name-row">
+            <text class="name">{{item.name}}</text>
+            <text class="code">{{item.code}}</text>
+            <text class="rating-tag {{item.rating || 'none'}}" wx:if="{{item.rating}}">{{item.rating}}</text>
+          </view>
+          <view class="price-col">
+            <text class="price">{{item.quote.price || '--'}}</text>
+            <text class="change {{item.quote.changePct >= 0 ? 'up' : 'down'}}" wx:if="{{item.quote.price != null}}">
+              {{item.quote.changePct >= 0 ? '+' : ''}}{{item.quote.changePct}}%
+            </text>
+          </view>
+        </view>
+
+        <view class="progress-row" wx:if="{{item.expectedMarketCap}}">
+          <view class="progress-info">
+            <text class="progress-label">目标 {{item.expectedMarketCap}} 亿</text>
+            <text class="progress-rate">{{item.completionDisplay}}%</text>
+          </view>
+          <progress percent="{{item.cappedPercent}}" stroke-width="6"
+            activeColor="{{item.cappedPercent >= 100 ? '#52c41a' : '#1890ff'}}" backgroundColor="#f0f0f0" />
+          <view class="cap-detail">
+            <text class="current-cap">当前 {{item.currentCapYi || 0}} 亿</text>
+            <text class="{{item.gapYi >= 0 ? 'up' : 'down'}}">
+              {{item.gapYi >= 0 ? '还差 ' + item.gapYi + ' 亿' : '超出 ' + item.gapAbsYi + ' 亿'}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{stocks.length === 0 && !loading}}">
+      <text>还没有添加股票</text>
+      <text class="empty-desc">点击右上角 + 添加</text>
+    </view>
+  </view>
+
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>
+
+<!-- 添加按钮 -->
+<view class="float-btn" bindtap="goAdd">
+  <text class="float-icon">+</text>
+</view>

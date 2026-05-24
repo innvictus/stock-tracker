@@ -1,0 +1,430 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 40rpx;
+}
+
+/* 行情头部卡片 */
+.header-card {
+  padding: 28rpx;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20rpx;
+}
+
+.stock-info .name {
+  font-size: 36rpx;
+  font-weight: 700;
+  display: block;
+}
+
+.stock-info .code {
+  font-size: 24rpx;
+  color: #999;
+  margin-top: 4rpx;
+}
+
+.key-toggle {
+  display: flex;
+  align-items: center;
+  padding: 10rpx 20rpx;
+  border-radius: 30rpx;
+  background: #f8f8f8;
+}
+
+.rating-display {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: 8rpx;
+  color: #999;
+  background: #f0f0f0;
+}
+
+.rating-display.S { color: #fff; background: #e83939; }
+.rating-display.A { color: #fff; background: #e8a000; }
+.rating-display.B { color: #fff; background: #1890ff; }
+.rating-display.C { color: #fff; background: #999; }
+
+.quote-row {
+  margin-bottom: 20rpx;
+}
+
+.quote-row .price {
+  font-size: 52rpx;
+  font-weight: 700;
+  margin-right: 16rpx;
+}
+
+.quote-row .change {
+  font-size: 30rpx;
+  vertical-align: bottom;
+}
+
+.current-cap {
+  background: #f8f9ff;
+  border-radius: 12rpx;
+  padding: 18rpx 24rpx;
+  margin-bottom: 16rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cap-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.cap-value {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #1890ff;
+}
+
+.metrics {
+  display: flex;
+  border-top: 1rpx solid #f0f0f0;
+  padding-top: 20rpx;
+}
+
+.metric-item {
+  flex: 1;
+  text-align: center;
+}
+
+.metric-label {
+  font-size: 24rpx;
+  color: #999;
+  display: block;
+  margin-bottom: 6rpx;
+}
+
+.metric-value {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+/* 预期差区域 */
+.expectation-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.target-label {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.target-info {
+  display: flex;
+  align-items: center;
+}
+
+.target-value {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #e8a000;
+  margin-right: 12rpx;
+}
+
+.edit-link {
+  font-size: 24rpx;
+  color: #1890ff;
+}
+
+/* 完成率 */
+.completion-block {
+  margin-top: 10rpx;
+}
+
+.completion-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 10rpx;
+  font-size: 26rpx;
+  color: #666;
+}
+
+.completion-rate {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1890ff;
+}
+
+.gap-row {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+.expectation-note {
+  margin-top: 16rpx;
+  padding: 14rpx;
+  background: #fafafa;
+  border-radius: 10rpx;
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.6;
+}
+
+.note-label {
+  color: #999;
+}
+
+.no-expectation {
+  text-align: center;
+  padding: 30rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}
+
+/* 按钮 */
+.primary-btn {
+  margin-top: 20rpx;
+  background: #1890ff;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 10rpx;
+  padding: 16rpx 40rpx;
+}
+
+/* 变更记录 */
+.log-item {
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.log-item:last-child {
+  border-bottom: none;
+}
+
+.log-header {
+  margin-bottom: 6rpx;
+}
+
+.log-date {
+  font-size: 22rpx;
+  color: #bbb;
+}
+
+.log-body {
+  font-size: 28rpx;
+  color: #666;
+}
+
+.log-new {
+  color: #e8a000;
+  font-weight: 600;
+}
+
+.log-note {
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #999;
+}
+
+/* 备忘 */
+.memo-list {
+  margin-top: 10rpx;
+}
+
+.memo-item {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
+.memo-item:last-child {
+  border-bottom: none;
+}
+
+.memo-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.memo-content {
+  font-size: 28rpx;
+  line-height: 1.6;
+  flex: 1;
+  word-break: break-all;
+}
+
+.memo-delete {
+  font-size: 36rpx;
+  color: #ccc;
+  padding: 0 10rpx;
+  flex-shrink: 0;
+}
+
+.memo-date {
+  font-size: 22rpx;
+  color: #bbb;
+  margin-top: 8rpx;
+}
+
+.add-link {
+  color: #1890ff;
+  font-size: 26rpx;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0,0,0,0.5);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: #fff;
+  border-radius: 20rpx;
+  padding: 40rpx;
+  width: 80%;
+  max-width: 600rpx;
+}
+
+.modal-title {
+  font-size: 34rpx;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 30rpx;
+  display: block;
+}
+
+.form-group {
+  margin-bottom: 24rpx;
+}
+
+.form-label {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 10rpx;
+  display: block;
+}
+
+.form-input {
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-textarea {
+  border: 1rpx solid #e0e0e0;
+  border-radius: 10rpx;
+  padding: 16rpx 20rpx;
+  font-size: 28rpx;
+  width: 100%;
+  min-height: 120rpx;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 20rpx;
+  margin-top: 30rpx;
+}
+
+.cancel-btn {
+  background: #f5f5f5;
+  color: #666;
+  font-size: 28rpx;
+  border-radius: 10rpx;
+  padding: 16rpx 32rpx;
+}
+
+.save-btn {
+  background: #1890ff;
+  color: #fff;
+  font-size: 28rpx;
+  border-radius: 10rpx;
+  padding: 16rpx 32rpx;
+}
+
+.up { color: #e83939; }
+.down { color: #20a85b; }
+
+.img-btn {
+  width: 100%;
+  background: #f5f5f5;
+  color: #666;
+  font-size: 26rpx;
+  border-radius: 10rpx;
+  margin-bottom: 20rpx;
+}
+
+.img-preview-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+  margin-bottom: 16rpx;
+}
+
+.img-preview {
+  position: relative;
+  width: 120rpx;
+  height: 120rpx;
+}
+
+.preview-img {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 10rpx;
+}
+
+.img-remove {
+  position: absolute;
+  top: -10rpx;
+  right: -10rpx;
+  width: 36rpx;
+  height: 36rpx;
+  line-height: 36rpx;
+  text-align: center;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 24rpx;
+  border-radius: 18rpx;
+}
+
+.memo-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10rpx;
+  margin-top: 10rpx;
+}
+
+.memo-img {
+  width: 140rpx;
+  height: 140rpx;
+  border-radius: 10rpx;
+}
+
+.delete-area {
+  padding: 20rpx;
+}
+
+.delete-btn {
+  width: 100%;
+  background: #fff;
+  color: #e83939;
+  font-size: 28rpx;
+  border: 1rpx solid #e83939;
+  border-radius: 10rpx;
+}

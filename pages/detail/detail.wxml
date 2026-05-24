@@ -1,0 +1,213 @@
+<view class="container">
+  <!-- 行情头部 -->
+  <view class="section header-card">
+    <view class="header-top">
+      <view class="stock-info">
+        <text class="name">{{stock.name}}</text>
+        <text class="code">{{stock.code}}.{{stock.market}}</text>
+      </view>
+      <view class="key-toggle" bindtap="showRatingSheet">
+        <text class="rating-display {{stock.rating || ''}}">
+          {{stock.rating ? stock.rating + ' 级' : '评级'}}
+        </text>
+      </view>
+    </view>
+
+    <view class="quote-row" wx:if="{{quote}}">
+      <text class="price">{{quote.price}}</text>
+      <text class="change {{quote.changePct >= 0 ? 'up' : 'down'}}">
+        {{quote.changePct >= 0 ? '+' : ''}}{{quote.changePct}}%
+      </text>
+    </view>
+    <view class="quote-row" wx:else>
+      <text class="price">--</text>
+      <text class="change">加载中...</text>
+    </view>
+
+    <!-- 最新市值（显著显示） -->
+    <view class="current-cap" wx:if="{{quote}}">
+      <text class="cap-label">最新总市值</text>
+      <text class="cap-value">{{capDisplay}}</text>
+    </view>
+
+    <view class="metrics" wx:if="{{quote}}">
+      <view class="metric-item">
+        <text class="metric-label">PE</text>
+        <text class="metric-value">{{quote.pe != null ? quote.pe : '亏损'}}</text>
+      </view>
+      <view class="metric-item">
+        <text class="metric-label">PB</text>
+        <text class="metric-value">{{quote.pb != null ? quote.pb : '--'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 预期差跟踪 -->
+  <view class="section">
+    <view class="section-title">预期差跟踪</view>
+
+    <view wx:if="{{stock.expectedMarketCap}}">
+      <view class="expectation-header">
+        <text class="target-label">目标总市值</text>
+        <view class="target-info">
+          <text class="target-value">{{stock.expectedMarketCap}} 亿</text>
+          <text class="edit-link" bindtap="showExpectationModal">修改</text>
+        </view>
+      </view>
+
+      <!-- 完成度进度条 -->
+      <view class="completion-block" wx:if="{{quote}}">
+        <view class="completion-header">
+          <text>完成度</text>
+          <text class="completion-rate">{{completionDisplay}}%</text>
+        </view>
+        <progress
+          percent="{{cappedPercent}}"
+          stroke-width="10"
+          activeColor="{{cappedPercent >= 100 ? '#52c41a' : '#1890ff'}}"
+          backgroundColor="#f0f0f0"
+          border-radius="5"
+        />
+        <view class="gap-row">
+          <text>当前市值 {{currentCapYi}} 亿</text>
+          <text class="{{gapYi >= 0 ? 'up' : 'down'}}">
+            {{gapYi >= 0 ? '还差 ' + gapAbsYi + ' 亿' : '已超出 ' + gapAbsYi + ' 亿'}}
+          </text>
+        </view>
+      </view>
+
+      <view class="expectation-note" wx:if="{{stock.expectationNote}}">
+        <text class="note-label">理由：</text>
+        <text>{{stock.expectationNote}}</text>
+      </view>
+    </view>
+
+    <view wx:else class="no-expectation">
+      <text>还没有设定目标市值</text>
+      <button class="primary-btn" bindtap="showExpectationModal">设定目标</button>
+    </view>
+  </view>
+
+  <!-- 预期变更记录 -->
+  <view class="section" wx:if="{{logs.length > 0}}">
+    <view class="section-title">目标市值变更记录</view>
+    <view class="log-list">
+      <view class="log-item" wx:for="{{logs}}" wx:key="_id">
+        <view class="log-header">
+          <text class="log-date">{{item.createdAtFormatted}}</text>
+        </view>
+        <view class="log-body">
+          <text wx:if="{{item.oldMarketCap != null}}">{{item.oldMarketCap}} 亿 → </text>
+          <text wx:else>首次设定 → </text>
+          <text class="log-new">{{item.newMarketCap}} 亿</text>
+        </view>
+        <view class="log-note" wx:if="{{item.note}}">
+          <text>{{item.note}}</text>
+        </view>
+        <view class="memo-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:key="*this" wx:for-item="img"
+            src="{{img}}" mode="aspectFill" class="memo-img"
+            bindtap="previewImage" data-url="{{img}}"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 备忘笔记 -->
+  <view class="section">
+    <view class="section-title">
+      <text>备忘笔记</text>
+      <text class="add-link" bindtap="showMemoModal">+ 添加</text>
+    </view>
+
+    <view class="memo-list">
+      <view class="memo-item" wx:for="{{memos}}" wx:key="_id">
+        <view class="memo-top">
+          <text class="memo-content">{{item.content}}</text>
+          <text class="memo-delete" bindtap="deleteMemo" data-id="{{item._id}}">×</text>
+        </view>
+        <view class="memo-images" wx:if="{{item.images && item.images.length > 0}}">
+          <image wx:for="{{item.images}}" wx:key="*this" wx:for-item="img"
+            src="{{img}}" mode="aspectFill" class="memo-img"
+            bindtap="previewImage" data-url="{{img}}"></image>
+        </view>
+        <text class="memo-date">{{item.createdAtFormatted}}</text>
+      </view>
+      <view class="empty" wx:if="{{memos.length === 0}}">
+        <text>还没有备忘，点击右上角添加</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 删除按钮 -->
+  <view class="delete-area">
+    <button class="delete-btn" bindtap="deleteStock">删除此股票</button>
+  </view>
+</view>
+
+<!-- 设定目标市值弹窗 -->
+<view class="modal-mask" wx:if="{{showExpectModal}}" bindtap="hideExpectationModal">
+  <view class="modal" catchtap="noop">
+    <text class="modal-title">设定目标市值</text>
+    <view class="form-group">
+      <text class="form-label">目标总市值（亿元）</text>
+      <input
+        class="form-input"
+        placeholder="例如：5000"
+        value="{{editExpectedCap}}"
+        bindinput="onCapInput"
+        type="digit"
+      />
+    </view>
+    <view class="form-group">
+      <text class="form-label">理由或备注（可选）</text>
+      <textarea
+        class="form-textarea"
+        placeholder="记录你的判断依据..."
+        value="{{editExpectationNote}}"
+        bindinput="onNoteInput"
+        auto-height
+        maxlength="500"
+      />
+    </view>
+    <view class="img-preview-row">
+      <view class="img-preview" wx:for="{{editExpectImages}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="preview-img"></image>
+        <text class="img-remove" bindtap="removeExpectImage" data-index="{{index}}">×</text>
+      </view>
+    </view>
+    <button class="img-btn" bindtap="chooseExpectImage">+ 添加图片</button>
+    <view class="modal-actions">
+      <button class="cancel-btn" bindtap="hideExpectationModal">取消</button>
+      <button class="save-btn" bindtap="saveExpectation">保存</button>
+    </view>
+  </view>
+</view>
+
+<!-- 备忘编辑弹窗 -->
+<view class="modal-mask" wx:if="{{showMemoMod}}" bindtap="hideMemoModal">
+  <view class="modal" catchtap="noop">
+    <text class="modal-title">添加备忘</text>
+    <view class="form-group">
+      <textarea
+        class="form-textarea"
+        placeholder="记录你的观察思考..."
+        value="{{editMemoContent}}"
+        bindinput="onMemoInput"
+        auto-height
+      />
+    </view>
+    <!-- 图片 -->
+    <view class="img-preview-row">
+      <view class="img-preview" wx:for="{{editMemoImages}}" wx:key="*this">
+        <image src="{{item}}" mode="aspectFill" class="preview-img"></image>
+        <text class="img-remove" bindtap="removeMemoImage" data-index="{{index}}">×</text>
+      </view>
+    </view>
+    <button class="img-btn" bindtap="chooseMemoImage">+ 添加图片</button>
+    <view class="modal-actions">
+      <button class="cancel-btn" bindtap="hideMemoModal">取消</button>
+      <button class="save-btn" bindtap="saveMemo">保存</button>
+    </view>
+  </view>
+</view>

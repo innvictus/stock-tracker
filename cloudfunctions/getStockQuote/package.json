@@ -1,0 +1,5 @@
+{
+  "name": "getStockQuote",
+  "version": "1.0.0",
+  "description": "获取单只股票实时行情"
+}

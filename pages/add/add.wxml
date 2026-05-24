@@ -1,0 +1,49 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-box">
+    <input
+      value="{{keyword}}"
+      bindinput="onSearch"
+      placeholder="输入股票名称或代码"
+      focus="{{true}}"
+      confirm-type="search"
+    />
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="result-list">
+    <view
+      class="result-item"
+      wx:for="{{results}}"
+      wx:key="fullCode"
+      bindtap="addStock"
+      data-item="{{item}}"
+    >
+      <view class="info">
+        <text class="name">{{item.name}}</text>
+        <view class="sub">
+          <text class="code">{{item.code}}</text>
+          <text class="market-tag {{item.market === 'sh' ? 'sh' : 'sz'}}">
+            {{item.market === 'sh' ? '沪' : '深'}}
+          </text>
+        </view>
+      </view>
+      <text class="add-btn">+ 添加</text>
+    </view>
+  </view>
+
+  <!-- 无结果 -->
+  <view class="empty" wx:if="{{keyword && results.length === 0 && !searching}}">
+    <text>未找到匹配的股票</text>
+  </view>
+
+  <!-- 搜索提示 -->
+  <view class="empty" wx:if="{{!keyword}}">
+    <text>输入股票名称或代码开始搜索</text>
+  </view>
+
+  <!-- 加载中 -->
+  <view class="loading" wx:if="{{searching}}">
+    <text>搜索中...</text>
+  </view>
+</view>
